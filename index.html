@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Señoritas Miel · Prototipo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff8e3;--card:#fffdf6;--ink:#3d2410;--muted:#7a6247;--sea:#6b4423;--sea-ink:#fff8e3;--sun:#ffc21a;--sun-ink:#3d2410;--coral:#d94a5a;--ok:#4d8a2f;--line:#ecd9a8;--soft:#fdeeb8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1409;--card:#2a1e10;--ink:#fbf0d6;--muted:#c9b48a;--sea:#d9a441;--sea-ink:#2a1a06;--sun:#ffd04d;--sun-ink:#3d2410;--coral:#ff7f8c;--ok:#9ad06a;--line:#4a3720;--soft:#3a2a15}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1409;--card:#2a1e10;--ink:#fbf0d6;--muted:#c9b48a;--sea:#d9a441;--sea-ink:#2a1a06;--sun:#ffd04d;--sun-ink:#3d2410;--coral:#ff7f8c;--ok:#9ad06a;--line:#4a3720;--soft:#3a2a15}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 90px}
+header{padding:18px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.sun{width:38px;height:38px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:22px}
+.brand h1{font-size:22px;line-height:1}
+.brand small{color:var(--muted)}
+.role{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.role button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.role button.on{background:var(--sea);color:var(--sea-ink)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:8px 14px;border-radius:12px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{font-size:19px;margin-bottom:8px}
+.hero{background:var(--sea);color:var(--sea-ink);border:0;border-radius:22px;padding:20px}
+.hero h2{font-size:26px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--soft)}
+.pill.ok{background:var(--ok);color:var(--sea-ink)}
+.pill.sun{background:var(--sun);color:var(--sun-ink)}
+.pill.no{background:var(--coral);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.muted{color:var(--muted)}
+.btn{border:0;font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer;background:var(--sea);color:var(--sea-ink)}
+.btn.sun{background:var(--sun);color:var(--sun-ink)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:focus-visible,nav button:focus-visible,.role button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;margin:0;font-weight:600;border:1px solid var(--line);padding:8px 12px;border-radius:12px;cursor:pointer;background:var(--bg)}
+.total{font-family:Fredoka,sans-serif;font-size:30px}
+.time{font-family:Fredoka,sans-serif;color:var(--sea);min-width:52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.tile{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:38px;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}
+.pin{font-family:Fredoka,sans-serif;font-size:44px;letter-spacing:.2em;text-align:center;background:var(--soft);border-radius:16px;padding:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;font-family:Fredoka,sans-serif;font-size:26px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.lila{background:#7d4fc4;color:#fff;border:0}
+.row{flex-wrap:wrap}.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--sun)}
+.note{font-size:14px;color:var(--muted);text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="sun" aria-hidden="true">🐝</div><div><h1>Señoritas Miel</h1><small>Centro recreativo · Lacarra 299</small></div></div>
+    <div class="role" role="group" aria-label="Vista"><button id="r-p" class="on" onclick="setRole('p')">Padres</button><button id="r-a" onclick="setRole('a')">Admin</button></div>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <p class="note">Prototipo de prueba: los datos son de ejemplo y se reinician al recargar.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var WEEKS=['Enero','Febrero'];
+var PRICE={'Mañana':300000,'Tarde':300000,'Jornada completa':550000};
+var ALIAS='senoritas.miel';
+var AGENDA=[['09:00','Bienvenida y juegos'],['09:30','Taller de cocina'],['10:30','Música'],['11:15','Juegos con agua'],['13:00','Experimentos'],['14:00','Literatura: hora del cuento'],['15:00','Yoga infantil'],['15:30','Aire libre y retiro']];
+var kids=[
+ {id:1,name:'Martina',age:3,group:'2 a 3 años',turno:'Jornada completa',weeks:[1,2],pay:'pagado',here:false,out:false,photoOk:true,mine:true,alergia:'Maní'},
+ {id:2,name:'Tomás',age:5,group:'4 a 5 años',turno:'Mañana',weeks:[1],pay:'verificando',here:false,out:false,photoOk:true,mine:false,alergia:''},
+ {id:3,name:'Lucía',age:4,group:'4 a 5 años',turno:'Tarde',weeks:[1,2],pay:'pagado',here:true,out:false,photoOk:false,mine:false,alergia:''},
+ {id:4,name:'Joaquín',age:2,group:'2 a 3 años',turno:'Jornada completa',weeks:[1],pay:'pendiente',here:false,out:false,photoOk:true,mine:false,alergia:'Lactosa'}
+];
+var albums=[{title:'Juegos con agua · martes',items:[['🏊','#bfe9f5'],['🎨','#ffe9a8'],['⚽','#cdeedd'],['🪁','#ffd6cf'],['🌊','#bfe9f5'],['🍉','#ffd6cf']]}];
+var role='p',tab='hoy',nextId=5,selKid=0,CAP=3,TODAY='Martes',remSent=0,alerts=[],surveys=[{r:5,t:'Mi hija vuelve feliz y cuenta todo lo que hizo.'}];
+var PLAN={'Lunes':['Arte','Experimentos'],'Martes':['Cocina','Música'],'Miércoles':['Literatura','Juegos con agua'],'Jueves':['Yoga infantil','Arte'],'Viernes':['Música','Actividades al aire libre']};
+var ACTS=['Arte','Cocina','Literatura','Experimentos','Música','Yoga infantil','Juegos con agua','Actividades al aire libre'];
+var EVENTS=[['15 de enero','Muestra de arte'],['22 de enero','Día de la familia'],['29 de enero','Cumpleaños de enero'],['12 de febrero','Fiesta de cierre']];
+function fill(k){k.rut=k.rut||{pan:'',sie:'',com:'',ape:''};k.med=k.med||null;k.parte=k.parte||null;k.adapt=k.adapt||'';k.req=k.req||null;k.wait=k.wait||false;k.retiro=k.retiro||'';k.disc=k.disc||0;return k}
+kids.forEach(fill);
+kids[0].parte={comio:'Todo',jugo:'Arte y juegos con agua',inc:'Sin novedades',nota:'Hoy se animó a pintar con las manos.'};kids[0].adapt='Se adaptó muy bien, ya no llora al entrar.';kids[0].rut={pan:'En proceso de dejarlos',sie:'Siesta corta',com:'No come tomate',ape:'Osito de peluche'};
+var TABS={p:[['hoy','Hoy'],['ficha','Ficha'],['com','Comunidad'],['pagos','Pagos'],['fotos','Fotos'],['retiro','Retiro'],['inscribir','Inscribir'],['info','El centro']],a:[['panel','Panel'],['asist','Asistencia'],['parte','Parte diario'],['cobros','Cobros'],['plan','Plan semanal'],['rep','Reportes'],['subir','Subir fotos']]};
+function fmt(n){return '$'+n.toLocaleString('es-AR')}
+function disc(n){return (mine().length?0.10:0)+(n>1?0.05:0)}
+function amount(k){return Math.round(PRICE[k.turno]*k.weeks.length*(1-(k.disc||0)))}
+function mine(){return kids.filter(function(k){return k.mine})}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
+function setRole(r){role=r;tab=TABS[r][0][0];document.getElementById('r-p').classList.toggle('on',r==='p');document.getElementById('r-a').classList.toggle('on',r==='a');render()}
+function setTab(t){tab=t;render()}
+function statusPill(k){if(k.out)return '<span class="pill">Retirado</span>';if(k.here)return '<span class="pill ok">En el centro</span>';return '<span class="pill sun">Todavía no llegó</span>'}
+function payPill(k){return k.pay==='pagado'?'<span class="pill ok">Pagado</span>':k.pay==='verificando'?'<span class="pill sun">Verificando</span>':'<span class="pill no">Falta pagar</span>'}
+
+var V={};
+V.hoy=function(){
+ var h='';
+ mine().forEach(function(k){h+='<div class="card hero"><h2>'+k.name+'</h2><p style="margin:4px 0 12px">'+k.group+' · '+k.turno+'</p>'+statusPill(k).replace('class="pill','class="pill" style="color:var(--ink)" data-x="')+'</div>'});
+ h+='<div class="card"><h2>Agenda de hoy</h2>';
+ agenda().forEach(function(a){h+='<div class="row"><span class="time">'+a[0]+'</span><span style="flex:1">'+a[1]+'</span></div>'});
+ h+='</div><div class="card"><h2>Qué llevar hoy</h2><div class="chips"><span class="pill">Traje de baño</span><span class="pill">Toalla</span><span class="pill">Protector solar</span><span class="pill">Ropa de cambio</span></div></div>';
+ h+='<div class="card"><h2>Aviso del centro</h2><p style="margin:0">Mañana hacemos taller de cocina. Si tu nene tiene alergias, avisanos por acá.</p></div>';
+ return h};
+V.inscribir=function(){
+ return '<div class="card"><h2>Inscribir a un nene</h2><label for="f-n">Nombre</label><input type="text" id="f-n" placeholder="Nombre del nene"><label for="f-e">Edad</label><input type="number" id="f-e" min="2" max="5" value="3"><label for="f-a">Alergias o medicación</label><input type="text" id="f-a" placeholder="Si no tiene, dejá vacío"><label for="f-t">Turno</label><select id="f-t" onchange="calc()"><option value="Mañana">Mañana (9 a 12 hs)</option><option value="Tarde">Tarde (13 a 16 hs)</option><option value="Jornada completa" selected>Jornada completa (9 a 16 hs)</option></select><label>Meses</label><div class="chips" id="f-w">'+WEEKS.map(function(w,i){return '<label><input type="checkbox" value="'+(i+1)+'" onchange="calc()"'+(i===0?' checked':'')+'> '+w+'</label>'}).join('')+'</div></div><div class="card"><p class="muted" style="margin:0">Total a pagar</p><div class="total" id="f-tot">'+fmt(550000)+'</div><div class="muted" id="f-dsc"></div><button class="btn sun" style="margin-top:10px;width:100%" onclick="addKid()">Inscribir y pasar al pago</button></div>'};
+function calc(){var t=$('f-t').value;var n=document.querySelectorAll('#f-w input:checked').length;var d=disc(n),m=mine().length;$('f-tot').textContent=fmt(Math.round(PRICE[t]*n*(1-d)));$('f-dsc').textContent=d?'Incluye '+Math.round(d*100)+'% de descuento ('+(m?'hermanos 10%':'')+(m&&n>1?' + ':'')+(n>1?'pago anticipado 5%':'')+')':'Con 2 meses juntos: 5% de descuento. Con un hermano ya inscripto: 10%.'}
+function addKid(){
+ var n=document.getElementById('f-n').value.trim();var w=[].slice.call(document.querySelectorAll('#f-w input:checked')).map(function(c){return +c.value});
+ if(!n){toast('Escribí el nombre del nene');return}if(!w.length){toast('Elegí al menos un mes');return}
+ var e=+document.getElementById('f-e').value;
+ var g=e<=3?'2 a 3 años':'4 a 5 años',full=cnt(g)>=CAP;kids.push(fill({id:nextId++,name:n,age:e,group:g,turno:$('f-t').value,weeks:w,pay:'pendiente',here:false,out:false,photoOk:true,mine:true,alergia:$('f-a').value,disc:disc(w.length),wait:full}));
+ toast(full?'Grupo lleno: quedaste en lista de espera':'Inscripción creada');setTab('pagos')}
+V.pagos=function(){
+ var h='<div class="card"><h2>Datos para transferir</h2><p style="margin:0">Alias: <b>'+ALIAS+'</b></p><p class="muted" style="margin:4px 0 0">Después de transferir, subí el comprobante acá.</p></div>';
+ mine().forEach(function(k){
+  h+='<div class="card"><div class="row"><div><b>'+k.name+'</b><br><span class="muted">'+k.turno+' · '+k.weeks.length+(k.weeks.length>1?' meses':' mes')+'</span></div><div style="text-align:right"><b>'+fmt(amount(k))+'</b><br>'+payPill(k)+'</div></div>';
+  if(k.wait)h+='<p class="muted" style="margin:8px 0 0">Estás en lista de espera. Te avisamos si se libera un lugar.</p>';if(k.pay==='pendiente'&&!k.wait)h+='<label class="btn ghost" style="display:block;text-align:center;margin-top:8px;cursor:pointer">Subir comprobante<input type="file" accept="image/*,application/pdf" hidden onchange="sendProof('+k.id+')"></label>';
+  if(k.pay==='verificando')h+='<p class="muted" style="margin:8px 0 0">Comprobante enviado. Te avisamos cuando lo confirmemos.</p>';
+  h+='</div>'});
+ return h};
+function sendProof(id){kids.find(function(k){return k.id===id}).pay='verificando';toast('Comprobante enviado');render()}
+V.fotos=function(){
+ var h='';albums.forEach(function(a){h+='<div class="card"><h2>'+a.title+'</h2><div class="grid">'+a.items.map(function(i){return i[2]?'<div class="tile"><img src="'+i[2]+'" alt="Foto de la actividad"></div>':'<div class="tile" style="background:'+i[1]+'">'+i[0]+'</div>'}).join('')+'</div></div>'});
+ return h+'<p class="muted" style="text-align:center">Solo ven estas fotos los padres del grupo, con sesión iniciada.</p>'};
+V.retiro=function(){
+ var k=mine()[0];
+ return '<div class="card"><h2>Código de retiro</h2><p class="muted" style="margin-top:0">Mostralo en la puerta al llegar o al retirar a '+(k?k.name:'tu nene')+'.</p><div class="pin">4 8 2 7</div></div><div class="card"><h2>Personas autorizadas</h2><div class="row"><span>Laura (mamá)</span><span class="pill ok">Autorizada</span></div><div class="row"><span>Carlos (papá)</span><span class="pill ok">Autorizado</span></div><div class="row"><span>Abuela Nora</span><span class="pill ok">Autorizada</span></div><button class="btn ghost" style="margin-top:8px" onclick="toast(\'En la versión real se carga con DNI y foto\')">Agregar persona</button></div>'};
+
+V.info=function(){
+ return '<div class="card"><h2>Centro Recreativo Señoritas Miel</h2><p style="margin:0">Lacarra 299, a una cuadra y media de la rotonda de la mujer.<br>Niños de 2 a 5 años · Nivel Inicial · Lunes a viernes</p></div>'
+ +'<div class="card"><h2>Turnos y valores</h2><div class="row"><span><b>Turno mañana</b><br><span class="muted">9 a 12 hs</span></span><b>$300.000</b></div><div class="row"><span><b>Turno tarde</b><br><span class="muted">13 a 16 hs</span></span><b>$300.000</b></div><div class="row"><span><b>Jornada completa</b><br><span class="muted">9 a 16 hs</span></span><b>$550.000</b></div></div>'
+ +'<div class="card"><h2>Actividades</h2><div class="chips">'+['Arte','Cocina','Literatura','Experimentos','Música','Yoga infantil','Juegos con agua','Actividades al aire libre'].map(function(a){return '<span class="pill">'+a+'</span>'}).join('')+'</div></div>'
+ +'<div class="card"><h2>Cómo cuidamos a los grupos</h2><div class="row"><span>2 docentes por grupo</span></div><div class="row"><span>Máximo 20 niños por grupo</span></div><div class="row"><span>Cupos limitados</span></div></div>'
+ +'<div class="card lila"><h2>Consultas</h2><p style="margin:0">WhatsApp 15 3039-2502 · Seño Gise</p></div>'};
+V.panel=function(){
+ var pend=kids.filter(function(k){return k.pay==='verificando'}).length,here=kids.filter(function(k){return k.here&&!k.out}).length;
+ var h='<div class="stats"><div><b>'+kids.length+'</b>Inscriptos</div><div><b>'+here+'</b>Hoy en el centro</div><div><b>'+pend+'</b>Pagos por revisar</div></div>';
+ ['2 a 3 años','4 a 5 años'].forEach(function(g){
+  var l=kids.filter(function(k){return k.group===g&&!k.wait});
+  h+='<div class="card"><h2>'+g+' <span class="muted" style="font-size:15px">· '+l.length+' de '+CAP+' cupos</span></h2>';
+  if(!l.length)h+='<p class="muted" style="margin:0">Todavía no hay inscriptos en este grupo.</p>';
+  l.forEach(function(k){h+='<div class="row"><div><b>'+k.name+'</b> <span class="muted">'+k.age+' años</span>'+(k.alergia?'<br><span class="pill no">Alergia: '+k.alergia+'</span>':'')+'</div>'+payPill(k)+'</div>'});
+  h+='</div>'});
+ return h};
+V.asist=function(){
+ var h='<div class="card"><h2>Asistencia de hoy</h2>';
+ kids.forEach(function(k){h+='<div class="row"><div><b>'+k.name+'</b><br>'+statusPill(k)+'</div><div>'+(!k.here?'<button class="btn sm" onclick="mark('+k.id+',\'in\')">Marcar llegada</button>':!k.out?'<button class="btn sm sun" onclick="mark('+k.id+',\'out\')">Marcar retiro</button>':'')+'</div></div>'});
+ return h+'</div><p class="muted" style="text-align:center">Al marcar, el padre recibe el aviso. Probalo y cambiá a la vista Padres.</p>'};
+function mark(id,t){var k=kids.find(function(x){return x.id===id});if(t==='in')k.here=true;else k.out=true;toast(t==='in'?'Llegada registrada · aviso enviado':'Retiro registrado · aviso enviado');render()}
+V.cobros=function(){
+ var l=kids.filter(function(k){return k.pay!=='pagado'});
+ var h='<div class="card"><h2>Pagos para revisar</h2>';
+ if(!l.length)h+='<p class="muted" style="margin:0">No hay pagos pendientes.</p>';
+ l.forEach(function(k){h+='<div class="row"><div><b>'+k.name+'</b><br><span class="muted">'+fmt(amount(k))+'</span></div><div>'+(k.pay==='verificando'?'<button class="btn sm" onclick="approve('+k.id+')">Aprobar</button>':'<span class="pill no">Sin comprobante</span>')+'</div></div>'});
+ return h+'</div>'};
+function approve(id){kids.find(function(k){return k.id===id}).pay='pagado';toast('Pago aprobado · cupo reservado');render()}
+V.subir=function(){
+ var h='<div class="card"><h2>Nuevo álbum del día</h2><label class="btn sun" style="display:block;text-align:center;cursor:pointer">Elegir fotos<input type="file" accept="image/*" multiple hidden onchange="addPhotos(this)"></label></div>';
+ var no=kids.filter(function(k){return !k.photoOk});
+ h+='<div class="card"><h2>Sin permiso de imagen</h2>'+(no.length?no.map(function(k){return '<div class="row"><b>'+k.name+'</b><span class="pill no">No sacar fotos</span></div>'}).join(''):'<p class="muted" style="margin:0">Todos tienen permiso.</p>')+'</div>';
+ return h+'<p class="muted" style="text-align:center">Las fotos se muestran en la vista Padres, pestaña Fotos.</p>'};
+function addPhotos(inp){var f=[].slice.call(inp.files);if(!f.length)return;albums.unshift({title:'Álbum de hoy',items:f.map(function(x){return ['','',URL.createObjectURL(x)]})});toast(f.length+' fotos subidas');render()}
+
+function $(i){return document.getElementById(i)}
+function val(i){return $(i).value.trim()}
+function q(s){return (s||'').replace(/"/g,'&quot;')}
+function hm(){return new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}
+function cnt(g){return kids.filter(function(k){return k.group===g&&!k.wait}).length}
+function find(id){return kids.find(function(k){return k.id===id})}
+function cur(){return mine().find(function(k){return k.id===selKid})||mine()[0]}
+function opts(a,v){return a.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')}
+function kidSel(){var m=mine();return m.length>1?'<div class="card"><label for="ks" style="margin:0 0 4px">Nene</label><select id="ks" onchange="selKid=+this.value;render()">'+m.map(function(k){return '<option value="'+k.id+'"'+(cur()===k?' selected':'')+'>'+k.name+'</option>'}).join('')+'</select></div>':''}
+function agenda(){var p=PLAN[TODAY];return [['09:00','Bienvenida y juegos'],['09:30',p[0]],['11:00','Juegos libres'],['13:00',p[1]],['15:00','Aire libre y retiro']]}
+var _hoy=V.hoy;
+V.hoy=function(){var h='';
+ mine().forEach(function(k){
+  if(alerts.some(function(a){return a.id===k.id}))h+='<div class="card" style="background:var(--coral);color:#fff;border:0"><h2>Aviso urgente</h2><p style="margin:0">Necesitamos que llames al centro por '+k.name+'. También te escribimos por WhatsApp.</p></div>';
+  if(k.parte)h+='<div class="card"><h2>Parte de '+k.name+'</h2><div class="row"><span>Comió</span><b>'+k.parte.comio+'</b></div><div class="row"><span>Jugó</span><b>'+(k.parte.jugo||'-')+'</b></div><div class="row"><span>Incidentes</span><b>'+k.parte.inc+'</b></div>'+(k.parte.nota?'<p style="margin:8px 0 0">'+k.parte.nota+'</p>':'')+(k.adapt?'<p class="muted" style="margin:8px 0 0">Adaptación: '+k.adapt+'</p>':'')+(k.retiro?'<p class="muted" style="margin:8px 0 0">Retiró: '+k.retiro+'</p>':'')+'</div>'});
+ return h+_hoy()};
+V.ficha=function(){var k=cur();if(!k)return '<div class="card">Inscribí a un nene para completar su ficha.</div>';var r=k.rut;
+ var h=kidSel()+'<div class="card"><h2>Rutina de '+k.name+'</h2><label for="rt-p">Pañales</label><select id="rt-p">'+opts(['Usa pañales','En proceso de dejarlos','Controla esfínteres'],r.pan)+'</select><label for="rt-s">Siesta</label><select id="rt-s">'+opts(['Siesta larga','Siesta corta','No duerme siesta'],r.sie)+'</select><label for="rt-c">Comidas</label><input type="text" id="rt-c" placeholder="Qué come, qué no, horarios" value="'+q(r.com)+'"><label for="rt-a">Chupete u objeto de apego</label><input type="text" id="rt-a" placeholder="Chupete, osito, mantita" value="'+q(r.ape)+'"><button class="btn sun" style="margin-top:12px" onclick="saveRut()">Guardar rutina</button></div>';
+ if(k.adapt)h+='<div class="card"><h2>Adaptación</h2><p style="margin:0">'+k.adapt+'</p></div>';
+ h+='<div class="card"><h2>Autorización de medicación</h2>'+(k.med?'<div class="row"><span><b>'+k.med.n+'</b> · '+k.med.d+' · '+k.med.h+'</span><span class="pill '+(k.med.dada?'ok':'sun')+'">'+(k.med.dada?'Dada hoy':'Autorizada')+'</span></div>':'')+'<label for="md-n">Medicamento</label><input type="text" id="md-n"><label for="md-d">Dosis</label><input type="text" id="md-d" placeholder="Ej: 5 ml"><label for="md-h">Horario</label><input type="text" id="md-h" placeholder="Ej: 11:00"><label class="chips" style="font-weight:600"><input type="checkbox" id="md-ok"> Autorizo al centro a darla</label><button class="btn" style="margin-top:12px" onclick="saveMed()">Enviar autorización</button></div>';
+ h+='<div class="card"><h2>Cambio de turno o baja</h2>'+(k.req?'<p style="margin:0 0 8px"><span class="pill sun">Pedido enviado</span> '+k.req.txt+'</p>':'')+'<select id="tr-t">'+opts(['Cambiar a turno mañana','Cambiar a turno tarde','Cambiar a jornada completa','Dar de baja'])+'</select><button class="btn ghost" style="margin-top:12px" onclick="sendReq()">Enviar pedido</button></div>';
+ return h};
+function saveRut(){cur().rut={pan:val('rt-p'),sie:val('rt-s'),com:val('rt-c'),ape:val('rt-a')};toast('Rutina guardada')}
+function saveMed(){var k=cur();if(!val('md-n')){toast('Escribí el nombre del medicamento');return}if(!$('md-ok').checked){toast('Marcá la autorización');return}k.med={n:val('md-n'),d:val('md-d'),h:val('md-h'),dada:false};toast('Autorización enviada al centro');render()}
+function sendReq(){var k=cur(),v=val('tr-t');k.req={txt:v,turno:v.indexOf('mañana')>-1?'Mañana':v.indexOf('tarde')>-1?'Tarde':v.indexOf('completa')>-1?'Jornada completa':null};toast('Pedido enviado');render()}
+V.com=function(){var k=cur();return '<div class="card"><h2>Próximos eventos</h2>'+EVENTS.map(function(e){return '<div class="row"><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'}).join('')+'</div><div class="card"><h2>¿Cómo la estamos pasando?</h2><label for="sv-r">Tu puntaje</label><select id="sv-r">'+opts(['5 - Excelente','4 - Muy bien','3 - Bien','2 - Regular','1 - Mal'])+'</select><label for="sv-t">Comentario</label><input type="text" id="sv-t" placeholder="Contanos qué te gustó o qué mejorarías"><button class="btn sun" style="margin-top:12px" onclick="sendSv()">Enviar opinión</button></div><div class="card"><h2>Traé a un amigo</h2><p style="margin:0 0 8px">Compartí tu código: 10% de descuento para vos y para la familia que se inscriba.</p><div class="pin" style="font-size:28px;letter-spacing:.08em">MIEL-'+(k?k.name.toUpperCase():'FAMILIA')+'</div></div>'};
+function sendSv(){surveys.push({r:+val('sv-r')[0],t:val('sv-t')});$('sv-t').value='';toast('Gracias por tu opinión')}
+V.asist=function(){var h='<div class="card"><h2>Asistencia de hoy</h2><label for="rp" style="margin-top:0">Quién retira</label><select id="rp"><option>Laura (mamá)</option><option>Carlos (papá)</option><option>Abuela Nora</option></select>';
+ kids.filter(function(k){return !k.wait}).forEach(function(k){h+='<div class="row"><div><b>'+k.name+'</b><br>'+statusPill(k)+(k.retiro?'<br><span class="muted">Retiró: '+k.retiro+'</span>':'')+'</div><div>'+(!k.here?'<button class="btn sm" onclick="mark('+k.id+',\'in\')">Marcar llegada</button>':!k.out?'<button class="btn sm sun" onclick="mark('+k.id+',\'out\')">Marcar retiro</button>':'')+' <button class="btn sm" style="background:var(--coral);color:#fff" onclick="alertKid('+k.id+')">Emergencia</button></div></div>'});
+ h+='</div><div class="card"><h2>Avisos de emergencia enviados</h2>'+(alerts.length?alerts.map(function(a){return '<div class="row"><b>'+find(a.id).name+'</b><span class="muted">'+a.t+' · 3 contactos</span></div>'}).join(''):'<p class="muted" style="margin:0">Ninguno por ahora.</p>')+'</div>';
+ return h};
+function mark(id,t){var k=find(id);if(t==='in')k.here=true;else{k.out=true;k.retiro=$('rp').value+' a las '+hm()}toast(t==='in'?'Llegada registrada · aviso enviado':'Retiro registrado · aviso enviado');render()}
+function alertKid(id){alerts.unshift({id:id,t:hm()});toast('Aviso enviado a todos los contactos de '+find(id).name);render()}
+V.parte=function(){var h='';kids.filter(function(k){return !k.wait}).forEach(function(k){var p=k.parte||{},i=k.id;
+ h+='<div class="card"><h2>'+k.name+' <span class="muted" style="font-size:15px">· '+k.group+'</span></h2><label for="pc'+i+'">Comió</label><select id="pc'+i+'">'+opts(['Todo','Poco','No quiso comer'],p.comio)+'</select><label for="pj'+i+'">Jugó</label><input type="text" id="pj'+i+'" value="'+q(p.jugo)+'"><label for="pi'+i+'">Incidentes</label><input type="text" id="pi'+i+'" placeholder="Sin novedades" value="'+q(p.inc==='Sin novedades'?'':p.inc)+'"><label for="pn'+i+'">Nota para la familia</label><input type="text" id="pn'+i+'" value="'+q(p.nota)+'"><label for="pa'+i+'">Adaptación</label><input type="text" id="pa'+i+'" placeholder="Cómo viene adaptándose" value="'+q(k.adapt)+'"><button class="btn sun" style="margin-top:12px" onclick="saveParte('+i+')">Guardar y avisar</button>'+(k.med?'<div class="row"><span>Medicación: <b>'+k.med.n+'</b> · '+k.med.d+' · '+k.med.h+'</span>'+(k.med.dada?'<span class="pill ok">Dada</span>':'<button class="btn sm" onclick="medDone('+i+')">Marcar como dada</button>')+'</div>':'')+'</div>'});
+ return h};
+function saveParte(id){var k=find(id);k.parte={comio:val('pc'+id),jugo:val('pj'+id),inc:val('pi'+id)||'Sin novedades',nota:val('pn'+id)};k.adapt=val('pa'+id);toast('Parte guardado · aviso enviado');render()}
+function medDone(id){find(id).med.dada=true;toast('Medicación registrada');render()}
+V.cobros=function(){var pend=kids.filter(function(k){return !k.wait&&k.pay==='pendiente'}).length;var l=kids.filter(function(k){return !k.wait&&k.pay!=='pagado'});
+ var h='<div class="card"><h2>Pagos para revisar</h2>';
+ if(!l.length)h+='<p class="muted" style="margin:0">No hay pagos pendientes.</p>';
+ l.forEach(function(k){h+='<div class="row"><div><b>'+k.name+'</b><br><span class="muted">'+fmt(amount(k))+(k.disc?' · desc. '+Math.round(k.disc*100)+'%':'')+'</span></div><div>'+(k.pay==='verificando'?'<button class="btn sm" onclick="approve('+k.id+')">Aprobar</button>':'<span class="pill no">Sin comprobante</span>')+'</div></div>'});
+ h+='</div><div class="card"><h2>Recordatorios</h2><p class="muted" style="margin:0 0 8px">'+pend+' familias todavía no pagaron. Enviados hasta ahora: '+remSent+'.</p><button class="btn" onclick="remind('+pend+')">Enviar recordatorio de pago</button></div>';
+ var r=kids.filter(function(k){return k.req});
+ h+='<div class="card"><h2>Pedidos de cambio y baja</h2>'+(r.length?r.map(function(k){return '<div class="row"><div><b>'+k.name+'</b><br><span class="muted">'+k.req.txt+'</span></div><div><button class="btn sm" onclick="doReq('+k.id+',1)">Aprobar</button> <button class="btn sm ghost" onclick="doReq('+k.id+',0)">Rechazar</button></div></div>'}).join(''):'<p class="muted" style="margin:0">No hay pedidos.</p>')+'</div>';
+ return h};
+function remind(n){remSent+=n;toast(n?'Recordatorio enviado a '+n+' familias':'No hay pagos pendientes');render()}
+function doReq(id,ok){var k=find(id);if(ok){if(k.req.turno)k.turno=k.req.turno;else kids=kids.filter(function(x){return x.id!==id})}k.req=null;toast(ok?'Pedido aprobado':'Pedido rechazado');render()}
+V.plan=function(){var h='<div class="card"><h2>Plan de la semana</h2><p class="muted" style="margin:0 0 6px">La agenda que ven los padres se arma sola desde acá (hoy es '+TODAY+').</p>';
+ Object.keys(PLAN).forEach(function(d){h+='<div class="row"><b>'+d+'</b><span>'+[0,1].map(function(i){return '<select style="width:auto;margin-left:6px" aria-label="'+d+(i?' tarde':' mañana')+'" onchange="PLAN[\''+d+'\']['+i+']=this.value;toast(\'Plan actualizado\')">'+opts(ACTS,PLAN[d][i])+'</select>'}).join('')+'</span></div>'});
+ return h+'</div>'};
+V.rep=function(){var a=kids.filter(function(k){return !k.wait}),paid=0,due=0;a.forEach(function(k){if(k.pay==='pagado')paid+=amount(k);else due+=amount(k)});
+ var h='<div class="card"><h2>Ingresos</h2><div class="row"><span>Cobrado</span><b>'+fmt(paid)+'</b></div><div class="row"><span>Por cobrar</span><b>'+fmt(due)+'</b></div></div><div class="card"><h2>Ocupación por turno</h2>';
+ ['Mañana','Tarde','Jornada completa'].forEach(function(t){var n=a.filter(function(k){return k.turno===t}).length;h+='<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span>'+t+'</span><b>'+n+'</b></div><div class="bar"><i style="width:'+(a.length?n/a.length*100:0)+'%"></i></div></div>'});
+ var here=a.filter(function(k){return k.here}).length,avg=surveys.length?(surveys.reduce(function(s,x){return s+x.r},0)/surveys.length).toFixed(1):'-';
+ h+='</div><div class="card"><h2>Asistencia y espera</h2><div class="row"><span>Vinieron hoy</span><b>'+here+' de '+a.length+'</b></div><div class="row"><span>En lista de espera</span><b>'+kids.filter(function(k){return k.wait}).length+'</b></div></div><div class="card"><h2>Opiniones de las familias</h2><div class="row"><span>Puntaje promedio</span><b>'+avg+' de 5</b></div>'+surveys.map(function(s){return '<div class="row"><span>'+(s.t||'Sin comentario')+'</span><span class="pill sun">'+s.r+'</span></div>'}).join('')+'</div>';
+ return h};
+var _panel=V.panel;
+V.panel=function(){var w=kids.filter(function(k){return k.wait});return _panel()+'<div class="card"><h2>Lista de espera</h2>'+(w.length?w.map(function(k){return '<div class="row"><div><b>'+k.name+'</b><br><span class="muted">'+k.group+'</span></div><button class="btn sm" onclick="promote('+k.id+')">Dar lugar</button></div>'}).join(''):'<p class="muted" style="margin:0">Nadie en espera. Si un grupo se llena, los nuevos anotados aparecen acá.</p>')+'</div>'};
+function promote(id){var k=find(id);if(cnt(k.group)<CAP){k.wait=false;toast('Lugar asignado · aviso enviado')}else toast('El grupo sigue lleno');render()}
+function render(){
+ document.getElementById('nav').innerHTML=TABS[role].map(function(t){return '<button class="'+(t[0]===tab?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+ document.getElementById('main').innerHTML=V[tab]();if(tab==='inscribir')calc()}
+render();
+</script>
+</body>
+</html>
